@@ -71,5 +71,70 @@ namespace KafeinTakip
         {
 
         }
+
+        private void secimcayturuyesil_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkBox2_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkBox1_CheckedChanged_2(object sender, EventArgs e)
+        {
+
+        }
+
+        private void maskedTextBox1_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
+        {
+
+        }
+
+        private void secimkutusu_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void secimdemlemeturuyazisi_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkBox1_CheckedChanged_3(object sender, EventArgs e)
+        {
+
+        }
+
+        private void secimdemturucoldbrew_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void kahvedemturumlyazisi_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void secimkahvebaslik_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void secimespressoristrotto_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkBox1_CheckedChanged_4(object sender, EventArgs e)
+        {
+
+        }
+
+        private void secimmiktaryazisi_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
