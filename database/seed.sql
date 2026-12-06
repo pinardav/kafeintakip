@@ -22,7 +22,7 @@ VALUES
 
 ('ristretto', 55.250),
 ('single shot', 65.000),
-('lungo', 74.250,'adet'),
+('lungo', 74.250),
 ('double shot', 130.000),
 ('moka pot', 50.000),
 ('turk kahvesi fincan', 65.000),
