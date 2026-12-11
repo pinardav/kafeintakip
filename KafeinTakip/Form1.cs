@@ -1,3 +1,5 @@
+using System.Drawing.Text;
+
 namespace KafeinTakip
 {
     public partial class Form1 : Form
@@ -5,11 +7,34 @@ namespace KafeinTakip
         public Form1()
         {
             InitializeComponent();
+            GrupBagla(secimcayrengiacik, secimcayrengiorta, secimcayrengikoyu);
+            GrupBagla(secimcayturusiyah, secimcayturubeyaz, secimcayturuyesil, secimcayturumatcha);
+            GrupBagla(secimcekirdekturuarabica, secimcekirdekturuharman, secimcekirdektururobusta);
+            GrupBagla(secimdemturucoldbrew, secimdemturufiltrekahve, secimdemturufrenchpress, secimdemturuinstantkahve);
+            GrupBagla(secimespressosingleshot, secimespressodoubleshot, secimespressoristretto, secimespressolungo);
+            GrupBagla(secimturkkahvesifincan, secimturkkahvesikupa);
         }
-
+        private void GrupBagla(params CheckBox[] grup)
+        {
+            foreach (CheckBox kutu in grup)
+            {
+                kutu.CheckedChanged += (s, e) => TekSecimYap(kutu, grup);
+            }
+        }
+        private void TekSecimYap(CheckBox secilen, params CheckBox[] grup)
+        {
+            if (!secilen.Checked) return;
+            foreach (CheckBox kutu in grup)
+            {
+                if (kutu != secilen)
+                    kutu.Checked = false;
+            }
+        }
+        private Veritabani db = new Veritabani();
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            db.VeritabaniHazirla();
+            db.EskiKayitlariSil();
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
@@ -145,14 +170,29 @@ namespace KafeinTakip
         private void secimtuketimkaydet_Click(object sender, EventArgs e)
         {
 
+
         }
 
         private void girdituketimsaatisimdi_Click(object sender, EventArgs e)
         {
-
+            secimtuketimsaatigirdi.Text = DateTime.Now.ToString("HH:mm");
         }
 
         private void secimkutusutemizle_Click(object sender, EventArgs e)
+        {
+            foreach (Control kontrol in secimkutusu.Controls)
+            {
+                if (kontrol is CheckBox cb) cb.Checked = false;
+                else if (kontrol is NumericUpDown nud) nud.Value = 0;
+            }
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label3_Click(object sender, EventArgs e)
         {
 
         }

@@ -44,11 +44,11 @@
             kilogirdi = new NumericUpDown();
             profilkiloyazisi = new Label();
             boygirdi = new NumericUpDown();
-            profilboyyazisi = new Label();
             profilkutusukaydet = new Button();
             profilkutususoru = new Button();
             cuppylogo = new PictureBox();
             profilbaslik = new Label();
+            gosterge0mg = new Label();
             secimkutusu = new GroupBox();
             secimbitteryuzdesiyazisi = new Label();
             secimbittergramyazisi = new Label();
@@ -109,6 +109,12 @@
             gecmiskutusuguncelle = new Button();
             gecmisbaslik = new Label();
             gostergekutusu = new GroupBox();
+            gostergeonerimg = new Label();
+            gostergeazamiyazisi = new Label();
+            gostergemaxmg = new Label();
+            gostergesaripanel = new Panel();
+            gostergekahverengipanel = new Panel();
+            gostergemevcutmg = new Label();
             profilkutusu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)yasgirdi).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kilogirdi).BeginInit();
@@ -125,6 +131,8 @@
             ((System.ComponentModel.ISupportInitialize)cayresim).BeginInit();
             gecmiskutusu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)gecmistablosu).BeginInit();
+            gostergekutusu.SuspendLayout();
+            gostergesaripanel.SuspendLayout();
             SuspendLayout();
             // 
             // profilkutusu
@@ -144,7 +152,6 @@
             profilkutusu.Controls.Add(kilogirdi);
             profilkutusu.Controls.Add(profilkiloyazisi);
             profilkutusu.Controls.Add(boygirdi);
-            profilkutusu.Controls.Add(profilboyyazisi);
             profilkutusu.Controls.Add(profilkutusukaydet);
             profilkutusu.Controls.Add(profilkutususoru);
             profilkutusu.Controls.Add(cuppylogo);
@@ -342,18 +349,6 @@
             boygirdi.Value = new decimal(new int[] { 160, 0, 0, 0 });
             boygirdi.ValueChanged += numericUpDown1_ValueChanged;
             // 
-            // profilboyyazisi
-            // 
-            profilboyyazisi.AccessibleRole = AccessibleRole.TitleBar;
-            profilboyyazisi.AutoSize = true;
-            profilboyyazisi.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            profilboyyazisi.ForeColor = Color.FromArgb(64, 64, 64);
-            profilboyyazisi.Location = new Point(20, 130);
-            profilboyyazisi.Name = "profilboyyazisi";
-            profilboyyazisi.Size = new Size(62, 29);
-            profilboyyazisi.TabIndex = 4;
-            profilboyyazisi.Text = "Boy:";
-            // 
             // profilkutusukaydet
             // 
             profilkutusukaydet.BackColor = Color.FromArgb(255, 255, 235);
@@ -402,6 +397,18 @@
             profilbaslik.TabIndex = 0;
             profilbaslik.Text = "Kafein Takip!";
             profilbaslik.Click += label1_Click;
+            // 
+            // gosterge0mg
+            // 
+            gosterge0mg.AccessibleRole = AccessibleRole.TitleBar;
+            gosterge0mg.AutoSize = true;
+            gosterge0mg.Font = new Font("Georgia", 9F);
+            gosterge0mg.ForeColor = Color.FromArgb(64, 64, 64);
+            gosterge0mg.Location = new Point(10, 160);
+            gosterge0mg.Name = "gosterge0mg";
+            gosterge0mg.Size = new Size(50, 21);
+            gosterge0mg.TabIndex = 4;
+            gosterge0mg.Text = "0 mg";
             // 
             // secimkutusu
             // 
@@ -1160,6 +1167,12 @@
             // 
             // gostergekutusu
             // 
+            gostergekutusu.Controls.Add(gostergeonerimg);
+            gostergekutusu.Controls.Add(gostergeazamiyazisi);
+            gostergekutusu.Controls.Add(gostergemaxmg);
+            gostergekutusu.Controls.Add(gostergesaripanel);
+            gostergekutusu.Controls.Add(gostergemevcutmg);
+            gostergekutusu.Controls.Add(gosterge0mg);
             gostergekutusu.Location = new Point(520, 320);
             gostergekutusu.Name = "gostergekutusu";
             gostergekutusu.Size = new Size(400, 600);
@@ -1167,6 +1180,73 @@
             gostergekutusu.TabStop = false;
             gostergekutusu.Text = "gostergekutusu";
             gostergekutusu.Enter += groupBox4_Enter;
+            // 
+            // gostergeonerimg
+            // 
+            gostergeonerimg.AccessibleRole = AccessibleRole.TitleBar;
+            gostergeonerimg.Font = new Font("Georgia", 15F);
+            gostergeonerimg.ForeColor = Color.FromArgb(64, 64, 64);
+            gostergeonerimg.Location = new Point(284, 288);
+            gostergeonerimg.Name = "gostergeonerimg";
+            gostergeonerimg.Size = new Size(110, 37);
+            gostergeonerimg.TabIndex = 11;
+            gostergeonerimg.Text = "82 mg";
+            gostergeonerimg.TextAlign = ContentAlignment.MiddleRight;
+            gostergeonerimg.Click += label3_Click;
+            // 
+            // gostergeazamiyazisi
+            // 
+            gostergeazamiyazisi.AccessibleRole = AccessibleRole.TitleBar;
+            gostergeazamiyazisi.Font = new Font("Georgia", 14F);
+            gostergeazamiyazisi.ForeColor = SystemColors.WindowFrame;
+            gostergeazamiyazisi.Location = new Point(0, 225);
+            gostergeazamiyazisi.Name = "gostergeazamiyazisi";
+            gostergeazamiyazisi.Size = new Size(400, 100);
+            gostergeazamiyazisi.TabIndex = 7;
+            gostergeazamiyazisi.Text = "Uyku saatinize kadar şu andan itibaren almanız tavsiye edilen azami miktar:";
+            gostergeazamiyazisi.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // gostergemaxmg
+            // 
+            gostergemaxmg.AccessibleRole = AccessibleRole.TitleBar;
+            gostergemaxmg.Font = new Font("Georgia", 9F);
+            gostergemaxmg.ForeColor = Color.FromArgb(64, 64, 64);
+            gostergemaxmg.Location = new Point(305, 160);
+            gostergemaxmg.Name = "gostergemaxmg";
+            gostergemaxmg.Size = new Size(86, 21);
+            gostergemaxmg.TabIndex = 5;
+            gostergemaxmg.Text = "400 mg";
+            gostergemaxmg.TextAlign = ContentAlignment.MiddleRight;
+            gostergemaxmg.Click += label2_Click;
+            // 
+            // gostergesaripanel
+            // 
+            gostergesaripanel.BackColor = Color.FromArgb(255, 255, 235);
+            gostergesaripanel.Controls.Add(gostergekahverengipanel);
+            gostergesaripanel.Location = new Point(10, 135);
+            gostergesaripanel.Name = "gostergesaripanel";
+            gostergesaripanel.Size = new Size(380, 20);
+            gostergesaripanel.TabIndex = 2;
+            // 
+            // gostergekahverengipanel
+            // 
+            gostergekahverengipanel.BackColor = Color.FromArgb(150, 100, 50);
+            gostergekahverengipanel.Location = new Point(2, 2);
+            gostergekahverengipanel.Name = "gostergekahverengipanel";
+            gostergekahverengipanel.Size = new Size(250, 16);
+            gostergekahverengipanel.TabIndex = 0;
+            // 
+            // gostergemevcutmg
+            // 
+            gostergemevcutmg.AccessibleRole = AccessibleRole.TitleBar;
+            gostergemevcutmg.Font = new Font("Georgia", 36F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            gostergemevcutmg.ForeColor = Color.FromArgb(150, 100, 50);
+            gostergemevcutmg.Location = new Point(0, 27);
+            gostergemevcutmg.Name = "gostergemevcutmg";
+            gostergemevcutmg.Size = new Size(400, 82);
+            gostergemevcutmg.TabIndex = 1;
+            gostergemevcutmg.Text = "299 mg";
+            gostergemevcutmg.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Form1
             // 
@@ -1200,6 +1280,9 @@
             gecmiskutusu.ResumeLayout(false);
             gecmiskutusu.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)gecmistablosu).EndInit();
+            gostergekutusu.ResumeLayout(false);
+            gostergekutusu.PerformLayout();
+            gostergesaripanel.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -1216,7 +1299,7 @@
         private PictureBox cuppylogo;
         private Button profilkutususoru;
         private Button profilkutusukaydet;
-        private Label profilboyyazisi;
+        private Label gosterge0mg;
         private NumericUpDown boygirdi;
         private Label boycmyazisi;
         private NumericUpDown kilogirdi;
@@ -1292,5 +1375,11 @@
         private Button gecmiskutusuguncelle;
         private DataGridView gecmistablosu;
         private DataGridViewCheckBoxColumn tik;
+        private Label gostergemevcutmg;
+        private Panel gostergesaripanel;
+        private Label gostergemaxmg;
+        private Panel gostergekahverengipanel;
+        private Label gostergeazamiyazisi;
+        private Label gostergeonerimg;
     }
 }

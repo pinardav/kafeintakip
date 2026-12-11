@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using Microsoft.Data.Sqlite;
+using System.Globalization;
+using KafeinTakip;
 
 public class Veritabani : VeritabaniTemel
 {
@@ -290,5 +292,86 @@ public class Veritabani : VeritabaniTemel
 
         }
 
+    }
+    public void TuketimKaydet(int kullaniciId, Secim secim)
+    {
+        double kafeinMg = secim.KafeinHesapla();
+        if (!double.IsFinite(kafeinMg) || kafeinMg <= 0)
+        {
+            throw new ArgumentException("Gecersiz kafein degeri.");
+        }
+
+        DateTime saatTarih = DateTime.Today.Add(secim.TuketimSaati);
+
+        using (SqliteConnection baglanti = new SqliteConnection(_baglantiCumlesi))
+        {
+            baglanti.Open();
+
+            string sorgu = @"INSERT INTO tuketimler
+                (kullanici_id, tuketilenurun, birim, miktar, kafeinmg, saat_tarih)
+                VALUES
+                (@kullaniciId, @urunId, @birim, @miktar, @kafein, @saat)";
+
+            using (SqliteCommand komut = new SqliteCommand(sorgu, baglanti))
+            {
+                komut.Parameters.AddWithValue("@kullaniciId", kullaniciId);
+                komut.Parameters.AddWithValue("@urunId", secim.UrunId);
+                komut.Parameters.AddWithValue("@birim", secim.Birim);
+                komut.Parameters.AddWithValue("@miktar", secim._miktar);
+                komut.Parameters.AddWithValue("@kafein", kafeinMg);
+                komut.Parameters.AddWithValue("@saat",
+                    saatTarih.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
+
+                komut.ExecuteNonQuery();
+            }
+        }
+    }
+
+    public List<TuketimKaydi> TuketimleriGetir()
+    {
+        List<TuketimKaydi> liste = new List<TuketimKaydi>();
+
+        using (SqliteConnection baglanti = new SqliteConnection(_baglantiCumlesi))
+        {
+            baglanti.Open();
+
+            string sorgu = @"SELECT t.id, u.urun, t.miktar, t.birim, t.kafeinmg, t.saat_tarih
+                FROM tuketimler t
+                INNER JOIN urunler u ON t.tuketilenurun = u.id
+                ORDER BY t.saat_tarih DESC";
+
+            using (SqliteCommand komut = new SqliteCommand(sorgu, baglanti))
+            {
+                using (SqliteDataReader okuyucu = komut.ExecuteReader())
+                {
+                    while (okuyucu.Read())
+                    {
+                        liste.Add(new TuketimKaydi
+                        {
+                            Id = okuyucu.GetInt32(0),
+                            UrunAdi = okuyucu.GetString(1),
+                            Miktar = okuyucu.GetDouble(2),
+                            Birim = okuyucu.GetString(3),
+                            KafeinMg = okuyucu.GetDouble(4),
+                            SaatTarih = DateTime.ParseExact(
+                                okuyucu.GetString(5),
+                                "yyyy-MM-dd HH:mm:ss",
+                                CultureInfo.InvariantCulture)
+                        });
+                    }
+                }
+            }
+        }
+
+        return liste;
+    }
+    public class TuketimKaydi
+    {
+        public int Id { get; set; }
+        public string UrunAdi { get; set; } = "";
+        public double Miktar { get; set; }
+        public string Birim { get; set; } = "";
+        public double KafeinMg { get; set; }
+        public DateTime SaatTarih { get; set; }
     }
 }
