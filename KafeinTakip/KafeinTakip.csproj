@@ -23,4 +23,19 @@
     </EmbeddedResource>
   </ItemGroup>
 
+<ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+</ItemGroup>
+
+<ItemGroup>
+    <None Include="../database/schema.sql">
+        <Link>database/schema.sql</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+
+    <None Include="../database/seed.sql">
+        <Link>database/seed.sql</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+</ItemGroup>
 </Project>
