@@ -50,6 +50,7 @@
             cuppylogo = new PictureBox();
             profilbaslik = new Label();
             secimkutusu = new GroupBox();
+            secimbitteryuzdesiyazisi = new Label();
             secimbittergramyazisi = new Label();
             secimcikolatagramgirdi = new NumericUpDown();
             secimbitteryüzdesigirdi = new NumericUpDown();
@@ -102,8 +103,12 @@
             secimcaybaslik = new Label();
             secimkutususoru = new Button();
             gecmiskutusu = new GroupBox();
+            gecmistablosu = new DataGridView();
+            tik = new DataGridViewCheckBoxColumn();
+            gecmiskutususecililerisil = new Button();
+            gecmiskutusuguncelle = new Button();
+            gecmisbaslik = new Label();
             gostergekutusu = new GroupBox();
-            secimbitteryuzdesiyazisi = new Label();
             profilkutusu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)yasgirdi).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kilogirdi).BeginInit();
@@ -118,6 +123,8 @@
             ((System.ComponentModel.ISupportInitialize)cikolataresim).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kahveresim).BeginInit();
             ((System.ComponentModel.ISupportInitialize)cayresim).BeginInit();
+            gecmiskutusu.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)gecmistablosu).BeginInit();
             SuspendLayout();
             // 
             // profilkutusu
@@ -459,13 +466,26 @@
             secimkutusu.Text = "secimkutusu";
             secimkutusu.Enter += secimkutusu_Enter;
             // 
+            // secimbitteryuzdesiyazisi
+            // 
+            secimbitteryuzdesiyazisi.AccessibleRole = AccessibleRole.TitleBar;
+            secimbitteryuzdesiyazisi.AutoSize = true;
+            secimbitteryuzdesiyazisi.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            secimbitteryuzdesiyazisi.ForeColor = Color.FromArgb(64, 64, 64);
+            secimbitteryuzdesiyazisi.Location = new Point(20, 715);
+            secimbitteryuzdesiyazisi.Name = "secimbitteryuzdesiyazisi";
+            secimbitteryuzdesiyazisi.Size = new Size(168, 29);
+            secimbitteryuzdesiyazisi.TabIndex = 66;
+            secimbitteryuzdesiyazisi.Text = "Bitter yüzdesi:";
+            secimbitteryuzdesiyazisi.Click += secimbitteryuzdesiyazisi_Click;
+            // 
             // secimbittergramyazisi
             // 
             secimbittergramyazisi.AccessibleRole = AccessibleRole.TitleBar;
             secimbittergramyazisi.AutoSize = true;
             secimbittergramyazisi.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             secimbittergramyazisi.ForeColor = Color.FromArgb(64, 64, 64);
-            secimbittergramyazisi.Location = new Point(185, 725);
+            secimbittergramyazisi.Location = new Point(185, 755);
             secimbittergramyazisi.Name = "secimbittergramyazisi";
             secimbittergramyazisi.Size = new Size(68, 29);
             secimbittergramyazisi.TabIndex = 65;
@@ -474,7 +494,7 @@
             // secimcikolatagramgirdi
             // 
             secimcikolatagramgirdi.Font = new Font("MS UI Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            secimcikolatagramgirdi.Location = new Point(113, 725);
+            secimcikolatagramgirdi.Location = new Point(113, 755);
             secimcikolatagramgirdi.Name = "secimcikolatagramgirdi";
             secimcikolatagramgirdi.Size = new Size(66, 31);
             secimcikolatagramgirdi.TabIndex = 64;
@@ -482,7 +502,7 @@
             // secimbitteryüzdesigirdi
             // 
             secimbitteryüzdesigirdi.Font = new Font("MS UI Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            secimbitteryüzdesigirdi.Location = new Point(215, 685);
+            secimbitteryüzdesigirdi.Location = new Point(215, 715);
             secimbitteryüzdesigirdi.Name = "secimbitteryüzdesigirdi";
             secimbitteryüzdesigirdi.Size = new Size(66, 31);
             secimbitteryüzdesigirdi.TabIndex = 63;
@@ -493,7 +513,7 @@
             secimbitteryuzdeisareti.AutoSize = true;
             secimbitteryuzdeisareti.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             secimbitteryuzdeisareti.ForeColor = Color.FromArgb(64, 64, 64);
-            secimbitteryuzdeisareti.Location = new Point(185, 685);
+            secimbitteryuzdeisareti.Location = new Point(185, 715);
             secimbitteryuzdeisareti.Name = "secimbitteryuzdeisareti";
             secimbitteryuzdeisareti.Size = new Size(33, 29);
             secimbitteryuzdeisareti.TabIndex = 62;
@@ -505,7 +525,7 @@
             secimmiktaryazisi.AutoSize = true;
             secimmiktaryazisi.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             secimmiktaryazisi.ForeColor = Color.FromArgb(64, 64, 64);
-            secimmiktaryazisi.Location = new Point(20, 725);
+            secimmiktaryazisi.Location = new Point(20, 755);
             secimmiktaryazisi.Name = "secimmiktaryazisi";
             secimmiktaryazisi.Size = new Size(93, 29);
             secimmiktaryazisi.TabIndex = 60;
@@ -518,7 +538,7 @@
             secimcikolatabaslik.AutoSize = true;
             secimcikolatabaslik.Font = new Font("Georgia", 20F, FontStyle.Regular, GraphicsUnit.Point, 162);
             secimcikolatabaslik.ForeColor = Color.FromArgb(125, 60, 60);
-            secimcikolatabaslik.Location = new Point(75, 625);
+            secimcikolatabaslik.Location = new Point(75, 655);
             secimcikolatabaslik.Name = "secimcikolatabaslik";
             secimcikolatabaslik.Size = new Size(166, 46);
             secimcikolatabaslik.TabIndex = 59;
@@ -529,7 +549,7 @@
             secimturkkahvesikupa.AutoSize = true;
             secimturkkahvesikupa.Font = new Font("Georgia", 11F);
             secimturkkahvesikupa.ForeColor = Color.FromArgb(64, 64, 64);
-            secimturkkahvesikupa.Location = new Point(275, 530);
+            secimturkkahvesikupa.Location = new Point(275, 555);
             secimturkkahvesikupa.Name = "secimturkkahvesikupa";
             secimturkkahvesikupa.Size = new Size(87, 31);
             secimturkkahvesikupa.TabIndex = 58;
@@ -541,7 +561,7 @@
             secimturkkahvesifincan.AutoSize = true;
             secimturkkahvesifincan.Font = new Font("Georgia", 11F);
             secimturkkahvesifincan.ForeColor = Color.FromArgb(64, 64, 64);
-            secimturkkahvesifincan.Location = new Point(175, 530);
+            secimturkkahvesifincan.Location = new Point(175, 555);
             secimturkkahvesifincan.Name = "secimturkkahvesifincan";
             secimturkkahvesifincan.Size = new Size(98, 31);
             secimturkkahvesifincan.TabIndex = 57;
@@ -555,7 +575,7 @@
             secimmokapotcupyazisi.AutoSize = true;
             secimmokapotcupyazisi.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             secimmokapotcupyazisi.ForeColor = Color.FromArgb(64, 64, 64);
-            secimmokapotcupyazisi.Location = new Point(210, 572);
+            secimmokapotcupyazisi.Location = new Point(210, 600);
             secimmokapotcupyazisi.Name = "secimmokapotcupyazisi";
             secimmokapotcupyazisi.Size = new Size(52, 29);
             secimmokapotcupyazisi.TabIndex = 56;
@@ -564,7 +584,7 @@
             // secimmokapotgirdi
             // 
             secimmokapotgirdi.Font = new Font("MS UI Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            secimmokapotgirdi.Location = new Point(140, 570);
+            secimmokapotgirdi.Location = new Point(140, 600);
             secimmokapotgirdi.Maximum = new decimal(new int[] { 4, 0, 0, 0 });
             secimmokapotgirdi.Name = "secimmokapotgirdi";
             secimmokapotgirdi.Size = new Size(66, 31);
@@ -576,7 +596,7 @@
             secimdemlemeturlerimokapotyazisi.AutoSize = true;
             secimdemlemeturlerimokapotyazisi.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             secimdemlemeturlerimokapotyazisi.ForeColor = Color.FromArgb(64, 64, 64);
-            secimdemlemeturlerimokapotyazisi.Location = new Point(20, 570);
+            secimdemlemeturlerimokapotyazisi.Location = new Point(20, 600);
             secimdemlemeturlerimokapotyazisi.Name = "secimdemlemeturlerimokapotyazisi";
             secimdemlemeturlerimokapotyazisi.Size = new Size(122, 29);
             secimdemlemeturlerimokapotyazisi.TabIndex = 54;
@@ -588,7 +608,7 @@
             secimdemturleriturkkahvesiyazisi.AutoSize = true;
             secimdemturleriturkkahvesiyazisi.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             secimdemturleriturkkahvesiyazisi.ForeColor = Color.FromArgb(64, 64, 64);
-            secimdemturleriturkkahvesiyazisi.Location = new Point(20, 530);
+            secimdemturleriturkkahvesiyazisi.Location = new Point(20, 555);
             secimdemturleriturkkahvesiyazisi.Name = "secimdemturleriturkkahvesiyazisi";
             secimdemturleriturkkahvesiyazisi.Size = new Size(159, 29);
             secimdemturleriturkkahvesiyazisi.TabIndex = 53;
@@ -599,7 +619,7 @@
             secimespressolungo.AutoSize = true;
             secimespressolungo.Font = new Font("Georgia", 11F);
             secimespressolungo.ForeColor = Color.FromArgb(64, 64, 64);
-            secimespressolungo.Location = new Point(285, 495);
+            secimespressolungo.Location = new Point(285, 515);
             secimespressolungo.Name = "secimespressolungo";
             secimespressolungo.Size = new Size(93, 31);
             secimespressolungo.TabIndex = 52;
@@ -611,7 +631,7 @@
             secimespressoristretto.AutoSize = true;
             secimespressoristretto.Font = new Font("Georgia", 11F);
             secimespressoristretto.ForeColor = Color.FromArgb(64, 64, 64);
-            secimespressoristretto.Location = new Point(135, 495);
+            secimespressoristretto.Location = new Point(135, 515);
             secimespressoristretto.Name = "secimespressoristretto";
             secimespressoristretto.Size = new Size(119, 31);
             secimespressoristretto.TabIndex = 51;
@@ -624,7 +644,7 @@
             secimespressodoubleshot.AutoSize = true;
             secimespressodoubleshot.Font = new Font("Georgia", 11F);
             secimespressodoubleshot.ForeColor = Color.FromArgb(64, 64, 64);
-            secimespressodoubleshot.Location = new Point(285, 465);
+            secimespressodoubleshot.Location = new Point(285, 480);
             secimespressodoubleshot.Name = "secimespressodoubleshot";
             secimespressodoubleshot.Size = new Size(153, 31);
             secimespressodoubleshot.TabIndex = 50;
@@ -636,7 +656,7 @@
             secimespressosingleshot.AutoSize = true;
             secimespressosingleshot.Font = new Font("Georgia", 11F);
             secimespressosingleshot.ForeColor = Color.FromArgb(64, 64, 64);
-            secimespressosingleshot.Location = new Point(135, 465);
+            secimespressosingleshot.Location = new Point(135, 480);
             secimespressosingleshot.Name = "secimespressosingleshot";
             secimespressosingleshot.Size = new Size(143, 31);
             secimespressosingleshot.TabIndex = 49;
@@ -649,7 +669,7 @@
             secimdemturleriespressoyazisi.AutoSize = true;
             secimdemturleriespressoyazisi.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             secimdemturleriespressoyazisi.ForeColor = Color.FromArgb(64, 64, 64);
-            secimdemturleriespressoyazisi.Location = new Point(20, 465);
+            secimdemturleriespressoyazisi.Location = new Point(20, 480);
             secimdemturleriespressoyazisi.Name = "secimdemturleriespressoyazisi";
             secimdemturleriespressoyazisi.Size = new Size(116, 29);
             secimdemturleriespressoyazisi.TabIndex = 48;
@@ -661,7 +681,7 @@
             secimdemlemeturleriyazisi.AutoSize = true;
             secimdemlemeturleriyazisi.Font = new Font("Georgia", 10F, FontStyle.Italic | FontStyle.Underline, GraphicsUnit.Point, 162);
             secimdemlemeturleriyazisi.ForeColor = Color.FromArgb(64, 64, 64);
-            secimdemlemeturleriyazisi.Location = new Point(25, 435);
+            secimdemlemeturleriyazisi.Location = new Point(25, 445);
             secimdemlemeturleriyazisi.Name = "secimdemlemeturleriyazisi";
             secimdemlemeturleriyazisi.Size = new Size(217, 24);
             secimdemlemeturleriyazisi.TabIndex = 47;
@@ -775,6 +795,7 @@
             secimkutusutemizle.TabIndex = 38;
             secimkutusutemizle.Text = "temizle";
             secimkutusutemizle.UseVisualStyleBackColor = false;
+            secimkutusutemizle.Click += secimkutusutemizle_Click;
             // 
             // girdituketimsaatisimdi
             // 
@@ -787,6 +808,7 @@
             girdituketimsaatisimdi.TabIndex = 37;
             girdituketimsaatisimdi.Text = "Şimdi";
             girdituketimsaatisimdi.UseVisualStyleBackColor = false;
+            girdituketimsaatisimdi.Click += girdituketimsaatisimdi_Click;
             // 
             // secimtuketimsaatigirdi
             // 
@@ -825,6 +847,7 @@
             secimtuketimkaydet.TabIndex = 34;
             secimtuketimkaydet.Text = "Kaydet";
             secimtuketimkaydet.UseVisualStyleBackColor = false;
+            secimtuketimkaydet.Click += secimtuketimkaydet_Click;
             // 
             // secimcekirdekturuharman
             // 
@@ -1013,7 +1036,7 @@
             // cikolataresim
             // 
             cikolataresim.Image = Properties.Resources._2821782;
-            cikolataresim.Location = new Point(20, 625);
+            cikolataresim.Location = new Point(20, 655);
             cikolataresim.Name = "cikolataresim";
             cikolataresim.Size = new Size(50, 50);
             cikolataresim.SizeMode = PictureBoxSizeMode.Zoom;
@@ -1067,6 +1090,10 @@
             // 
             // gecmiskutusu
             // 
+            gecmiskutusu.Controls.Add(gecmistablosu);
+            gecmiskutusu.Controls.Add(gecmiskutususecililerisil);
+            gecmiskutusu.Controls.Add(gecmiskutusuguncelle);
+            gecmiskutusu.Controls.Add(gecmisbaslik);
             gecmiskutusu.Location = new Point(20, 320);
             gecmiskutusu.Name = "gecmiskutusu";
             gecmiskutusu.Size = new Size(500, 600);
@@ -1074,6 +1101,62 @@
             gecmiskutusu.TabStop = false;
             gecmiskutusu.Text = "gecmiskutusu";
             gecmiskutusu.Enter += groupBox3_Enter;
+            // 
+            // gecmistablosu
+            // 
+            gecmistablosu.AllowUserToAddRows = false;
+            gecmistablosu.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            gecmistablosu.Columns.AddRange(new DataGridViewColumn[] { tik });
+            gecmistablosu.Location = new Point(20, 61);
+            gecmistablosu.Name = "gecmistablosu";
+            gecmistablosu.ReadOnly = true;
+            gecmistablosu.RowHeadersWidth = 62;
+            gecmistablosu.Size = new Size(452, 271);
+            gecmistablosu.TabIndex = 40;
+            // 
+            // tik
+            // 
+            tik.HeaderText = "";
+            tik.MinimumWidth = 8;
+            tik.Name = "tik";
+            tik.ReadOnly = true;
+            tik.Width = 150;
+            // 
+            // gecmiskutususecililerisil
+            // 
+            gecmiskutususecililerisil.BackColor = Color.FromArgb(255, 255, 235);
+            gecmiskutususecililerisil.Font = new Font("Georgia", 14F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            gecmiskutususecililerisil.ForeColor = Color.FromArgb(150, 100, 50);
+            gecmiskutususecililerisil.Location = new Point(265, 540);
+            gecmiskutususecililerisil.Name = "gecmiskutususecililerisil";
+            gecmiskutususecililerisil.Size = new Size(230, 45);
+            gecmiskutususecililerisil.TabIndex = 39;
+            gecmiskutususecililerisil.Text = "Seçili olanları sil";
+            gecmiskutususecililerisil.UseVisualStyleBackColor = false;
+            // 
+            // gecmiskutusuguncelle
+            // 
+            gecmiskutusuguncelle.BackColor = Color.FromArgb(255, 255, 235);
+            gecmiskutusuguncelle.Font = new Font("Georgia", 14F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            gecmiskutusuguncelle.ForeColor = Color.FromArgb(150, 100, 50);
+            gecmiskutusuguncelle.Location = new Point(20, 540);
+            gecmiskutusuguncelle.Name = "gecmiskutusuguncelle";
+            gecmiskutusuguncelle.Size = new Size(135, 45);
+            gecmiskutusuguncelle.TabIndex = 38;
+            gecmiskutusuguncelle.Text = "Güncelle";
+            gecmiskutusuguncelle.UseVisualStyleBackColor = false;
+            // 
+            // gecmisbaslik
+            // 
+            gecmisbaslik.AccessibleRole = AccessibleRole.TitleBar;
+            gecmisbaslik.AutoSize = true;
+            gecmisbaslik.Font = new Font("Georgia", 16F, FontStyle.Bold | FontStyle.Italic | FontStyle.Underline, GraphicsUnit.Point, 162);
+            gecmisbaslik.ForeColor = Color.FromArgb(150, 100, 50);
+            gecmisbaslik.Location = new Point(20, 20);
+            gecmisbaslik.Name = "gecmisbaslik";
+            gecmisbaslik.Size = new Size(139, 38);
+            gecmisbaslik.TabIndex = 1;
+            gecmisbaslik.Text = "Geçmiş";
             // 
             // gostergekutusu
             // 
@@ -1084,18 +1167,6 @@
             gostergekutusu.TabStop = false;
             gostergekutusu.Text = "gostergekutusu";
             gostergekutusu.Enter += groupBox4_Enter;
-            // 
-            // secimbitteryuzdesiyazisi
-            // 
-            secimbitteryuzdesiyazisi.AccessibleRole = AccessibleRole.TitleBar;
-            secimbitteryuzdesiyazisi.AutoSize = true;
-            secimbitteryuzdesiyazisi.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            secimbitteryuzdesiyazisi.ForeColor = Color.FromArgb(64, 64, 64);
-            secimbitteryuzdesiyazisi.Location = new Point(20, 685);
-            secimbitteryuzdesiyazisi.Name = "secimbitteryuzdesiyazisi";
-            secimbitteryuzdesiyazisi.Size = new Size(168, 29);
-            secimbitteryuzdesiyazisi.TabIndex = 66;
-            secimbitteryuzdesiyazisi.Text = "Bitter yüzdesi:";
             // 
             // Form1
             // 
@@ -1126,6 +1197,9 @@
             ((System.ComponentModel.ISupportInitialize)cikolataresim).EndInit();
             ((System.ComponentModel.ISupportInitialize)kahveresim).EndInit();
             ((System.ComponentModel.ISupportInitialize)cayresim).EndInit();
+            gecmiskutusu.ResumeLayout(false);
+            gecmiskutusu.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)gecmistablosu).EndInit();
             ResumeLayout(false);
         }
 
@@ -1213,5 +1287,10 @@
         private NumericUpDown secimbitteryüzdesigirdi;
         private Label secimbitteryuzdeisareti;
         private Label secimbitteryuzdesiyazisi;
+        private Label gecmisbaslik;
+        private Button gecmiskutususecililerisil;
+        private Button gecmiskutusuguncelle;
+        private DataGridView gecmistablosu;
+        private DataGridViewCheckBoxColumn tik;
     }
 }

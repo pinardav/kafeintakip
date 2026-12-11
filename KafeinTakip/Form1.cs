@@ -136,5 +136,25 @@ namespace KafeinTakip
         {
 
         }
+
+        private void secimbitteryuzdesiyazisi_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void secimtuketimkaydet_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void girdituketimsaatisimdi_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void secimkutusutemizle_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
