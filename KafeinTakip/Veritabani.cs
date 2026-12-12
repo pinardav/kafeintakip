@@ -298,10 +298,12 @@ public class Veritabani : VeritabaniTemel
         double kafeinMg = secim.KafeinHesapla();
         if (!double.IsFinite(kafeinMg) || kafeinMg <= 0)
         {
-            throw new ArgumentException("Gecersiz kafein degeri.");
+            throw new ArgumentException("Geçersiz kafein değeri.");
         }
 
         DateTime saatTarih = DateTime.Today.Add(secim.TuketimSaati);
+        if (saatTarih > DateTime.Now)
+            saatTarih = saatTarih.AddDays(-1);
 
         using (SqliteConnection baglanti = new SqliteConnection(_baglantiCumlesi))
         {
