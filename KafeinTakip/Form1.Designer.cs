@@ -360,6 +360,7 @@
             profilkutusukaydet.TabIndex = 3;
             profilkutusukaydet.Text = "Kaydet";
             profilkutusukaydet.UseVisualStyleBackColor = false;
+            profilkutusukaydet.Click += profilkutusukaydet_Click;
             // 
             // profilkutususoru
             // 
@@ -1140,6 +1141,7 @@
             gecmiskutususecililerisil.TabIndex = 39;
             gecmiskutususecililerisil.Text = "Seçili olanları sil";
             gecmiskutususecililerisil.UseVisualStyleBackColor = false;
+            gecmiskutususecililerisil.Click += gecmiskutususecililerisil_Click;
             // 
             // gecmiskutusuguncelle
             // 
@@ -1152,6 +1154,7 @@
             gecmiskutusuguncelle.TabIndex = 38;
             gecmiskutusuguncelle.Text = "Güncelle";
             gecmiskutusuguncelle.UseVisualStyleBackColor = false;
+            gecmiskutusuguncelle.Click += gecmiskutusuguncelle_Click_1;
             // 
             // gecmisbaslik
             // 
