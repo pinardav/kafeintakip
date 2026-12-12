@@ -13,7 +13,6 @@ namespace KafeinTakip
             GrupBagla(secimdemturucoldbrew, secimdemturufiltrekahve, secimdemturufrenchpress, secimdemturuinstantkahve);
             GrupBagla(secimespressosingleshot, secimespressodoubleshot, secimespressoristretto, secimespressolungo);
             GrupBagla(secimturkkahvesifincan, secimturkkahvesikupa);
-            gecmiskutusuguncelle.Click += gecmiskutusuguncelle_Click;
         }
         private void GrupBagla(params CheckBox[] grup)
         {
@@ -388,6 +387,7 @@ namespace KafeinTakip
                 }
 
                 GecmisiYenile();
+                GostergeyiGuncelle();
 
                 if (guncellenenSayisi > 0)
                     MessageBox.Show("Kayıtlar güncellendi.");
@@ -506,10 +506,10 @@ namespace KafeinTakip
 
         private void gecmiskutusuguncelle_Click_1(object sender, EventArgs e)
         {
+            db.EskiKayitlariSil();
             GecmisiYenile();
             GostergeyiGuncelle();
         }
-
 
         private void profilkutususoru_Click(object sender, EventArgs e)
         {
