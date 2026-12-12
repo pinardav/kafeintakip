@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             profilkutusu = new GroupBox();
+            profilboyyazisi = new Label();
             profilhassasiyet = new CheckBox();
             profilerkek = new RadioButton();
             profilcinsiyetyazisi = new Label();
@@ -109,6 +110,7 @@
             gecmiskutusuguncelle = new Button();
             gecmisbaslik = new Label();
             gostergekutusu = new GroupBox();
+            gostergeuyariyazisi = new Label();
             gostergeonerimg = new Label();
             gostergeazamiyazisi = new Label();
             gostergemaxmg = new Label();
@@ -137,6 +139,7 @@
             // 
             // profilkutusu
             // 
+            profilkutusu.Controls.Add(profilboyyazisi);
             profilkutusu.Controls.Add(profilhassasiyet);
             profilkutusu.Controls.Add(profilerkek);
             profilkutusu.Controls.Add(profilcinsiyetyazisi);
@@ -161,8 +164,18 @@
             profilkutusu.Size = new Size(900, 300);
             profilkutusu.TabIndex = 0;
             profilkutusu.TabStop = false;
-            profilkutusu.Text = "profilkutusu";
-            profilkutusu.Enter += groupBox1_Enter;
+            // 
+            // profilboyyazisi
+            // 
+            profilboyyazisi.AccessibleRole = AccessibleRole.TitleBar;
+            profilboyyazisi.AutoSize = true;
+            profilboyyazisi.Font = new Font("Georgia", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            profilboyyazisi.ForeColor = Color.FromArgb(64, 64, 64);
+            profilboyyazisi.Location = new Point(20, 130);
+            profilboyyazisi.Name = "profilboyyazisi";
+            profilboyyazisi.Size = new Size(62, 29);
+            profilboyyazisi.TabIndex = 21;
+            profilboyyazisi.Text = "Boy:";
             // 
             // profilhassasiyet
             // 
@@ -263,12 +276,11 @@
             uykusaatigirdi.Text = "2330";
             uykusaatigirdi.TextAlign = HorizontalAlignment.Center;
             uykusaatigirdi.ValidatingType = typeof(DateTime);
-            uykusaatigirdi.MaskInputRejected += uykusaatigirdi_MaskInputRejected;
             // 
             // yasgirdi
             // 
             yasgirdi.Font = new Font("MS UI Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            yasgirdi.Location = new Point(80, 210);
+            yasgirdi.Location = new Point(82, 210);
             yasgirdi.Maximum = new decimal(new int[] { 130, 0, 0, 0 });
             yasgirdi.Minimum = new decimal(new int[] { 14, 0, 0, 0 });
             yasgirdi.Name = "yasgirdi";
@@ -299,7 +311,6 @@
             kilokgyazisi.Size = new Size(38, 29);
             kilokgyazisi.TabIndex = 9;
             kilokgyazisi.Text = "kg";
-            kilokgyazisi.Click += label1_Click_2;
             // 
             // boycmyazisi
             // 
@@ -312,12 +323,11 @@
             boycmyazisi.Size = new Size(45, 29);
             boycmyazisi.TabIndex = 8;
             boycmyazisi.Text = "cm";
-            boycmyazisi.Click += label1_Click_1;
             // 
             // kilogirdi
             // 
             kilogirdi.Font = new Font("MS UI Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            kilogirdi.Location = new Point(80, 170);
+            kilogirdi.Location = new Point(82, 170);
             kilogirdi.Maximum = new decimal(new int[] { 350, 0, 0, 0 });
             kilogirdi.Minimum = new decimal(new int[] { 30, 0, 0, 0 });
             kilogirdi.Name = "kilogirdi";
@@ -340,14 +350,13 @@
             // boygirdi
             // 
             boygirdi.Font = new Font("MS UI Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            boygirdi.Location = new Point(80, 130);
+            boygirdi.Location = new Point(82, 130);
             boygirdi.Maximum = new decimal(new int[] { 250, 0, 0, 0 });
             boygirdi.Minimum = new decimal(new int[] { 120, 0, 0, 0 });
             boygirdi.Name = "boygirdi";
             boygirdi.Size = new Size(70, 31);
             boygirdi.TabIndex = 5;
             boygirdi.Value = new decimal(new int[] { 160, 0, 0, 0 });
-            boygirdi.ValueChanged += numericUpDown1_ValueChanged;
             // 
             // profilkutusukaydet
             // 
@@ -374,6 +383,7 @@
             profilkutususoru.Text = "?";
             profilkutususoru.TextAlign = ContentAlignment.MiddleRight;
             profilkutususoru.UseVisualStyleBackColor = false;
+            profilkutususoru.Click += profilkutususoru_Click;
             // 
             // cuppylogo
             // 
@@ -384,7 +394,6 @@
             cuppylogo.SizeMode = PictureBoxSizeMode.Zoom;
             cuppylogo.TabIndex = 1;
             cuppylogo.TabStop = false;
-            cuppylogo.Click += pictureBox1_Click;
             // 
             // profilbaslik
             // 
@@ -397,7 +406,6 @@
             profilbaslik.Size = new Size(466, 82);
             profilbaslik.TabIndex = 0;
             profilbaslik.Text = "Kafein Takip!";
-            profilbaslik.Click += label1_Click;
             // 
             // gosterge0mg
             // 
@@ -471,8 +479,6 @@
             secimkutusu.Size = new Size(500, 900);
             secimkutusu.TabIndex = 1;
             secimkutusu.TabStop = false;
-            secimkutusu.Text = "secimkutusu";
-            secimkutusu.Enter += secimkutusu_Enter;
             // 
             // secimbitteryuzdesiyazisi
             // 
@@ -485,7 +491,6 @@
             secimbitteryuzdesiyazisi.Size = new Size(168, 29);
             secimbitteryuzdesiyazisi.TabIndex = 66;
             secimbitteryuzdesiyazisi.Text = "Bitter yüzdesi:";
-            secimbitteryuzdesiyazisi.Click += secimbitteryuzdesiyazisi_Click;
             // 
             // secimbittergramyazisi
             // 
@@ -538,7 +543,6 @@
             secimmiktaryazisi.Size = new Size(93, 29);
             secimmiktaryazisi.TabIndex = 60;
             secimmiktaryazisi.Text = "Miktar:";
-            secimmiktaryazisi.Click += secimmiktaryazisi_Click;
             // 
             // secimcikolatabaslik
             // 
@@ -575,7 +579,6 @@
             secimturkkahvesifincan.TabIndex = 57;
             secimturkkahvesifincan.Text = "fincan";
             secimturkkahvesifincan.UseVisualStyleBackColor = true;
-            secimturkkahvesifincan.CheckedChanged += checkBox1_CheckedChanged_4;
             // 
             // secimmokapotcupyazisi
             // 
@@ -645,7 +648,6 @@
             secimespressoristretto.TabIndex = 51;
             secimespressoristretto.Text = "ristretto";
             secimespressoristretto.UseVisualStyleBackColor = true;
-            secimespressoristretto.CheckedChanged += secimespressoristrotto_CheckedChanged;
             // 
             // secimespressodoubleshot
             // 
@@ -715,7 +717,6 @@
             kahvedemturumlyazisi.Size = new Size(41, 29);
             kahvedemturumlyazisi.TabIndex = 45;
             kahvedemturumlyazisi.Text = "ml";
-            kahvedemturumlyazisi.Click += kahvedemturumlyazisi_Click;
             // 
             // secimdemturuinstantkahve
             // 
@@ -752,7 +753,6 @@
             secimdemturufiltrekahve.TabIndex = 42;
             secimdemturufiltrekahve.Text = "Filtre kahve";
             secimdemturufiltrekahve.UseVisualStyleBackColor = true;
-            secimdemturufiltrekahve.CheckedChanged += checkBox1_CheckedChanged_3;
             // 
             // secimdemturucoldbrew
             // 
@@ -765,7 +765,6 @@
             secimdemturucoldbrew.TabIndex = 41;
             secimdemturucoldbrew.Text = "Cold brew";
             secimdemturucoldbrew.UseVisualStyleBackColor = true;
-            secimdemturucoldbrew.CheckedChanged += secimdemturucoldbrew_CheckedChanged;
             // 
             // secimdemlemeturuyazisi
             // 
@@ -778,7 +777,6 @@
             secimdemlemeturuyazisi.Size = new Size(176, 29);
             secimdemlemeturuyazisi.TabIndex = 40;
             secimdemlemeturuyazisi.Text = "Demleme türü:";
-            secimdemlemeturuyazisi.Click += secimdemlemeturuyazisi_Click;
             // 
             // secimsekirdekturuyazisi
             // 
@@ -830,7 +828,6 @@
             secimtuketimsaatigirdi.Text = "1200";
             secimtuketimsaatigirdi.TextAlign = HorizontalAlignment.Center;
             secimtuketimsaatigirdi.ValidatingType = typeof(DateTime);
-            secimtuketimsaatigirdi.MaskInputRejected += maskedTextBox1_MaskInputRejected;
             // 
             // secimtuketimsaatiyazisi
             // 
@@ -868,7 +865,6 @@
             secimcekirdekturuharman.TabIndex = 33;
             secimcekirdekturuharman.Text = "harman";
             secimcekirdekturuharman.UseVisualStyleBackColor = true;
-            secimcekirdekturuharman.CheckedChanged += checkBox2_CheckedChanged;
             // 
             // secimcekirdektururobusta
             // 
@@ -881,7 +877,6 @@
             secimcekirdektururobusta.TabIndex = 32;
             secimcekirdektururobusta.Text = "robusta";
             secimcekirdektururobusta.UseVisualStyleBackColor = true;
-            secimcekirdektururobusta.CheckedChanged += checkBox1_CheckedChanged_2;
             // 
             // secimcekirdekturuarabica
             // 
@@ -906,7 +901,6 @@
             secimkahvebaslik.Size = new Size(131, 46);
             secimkahvebaslik.TabIndex = 28;
             secimkahvebaslik.Text = "Kahve";
-            secimkahvebaslik.Click += secimkahvebaslik_Click;
             // 
             // secimcayturumatcha
             // 
@@ -931,7 +925,6 @@
             secimcayturuyazisi.Size = new Size(112, 29);
             secimcayturuyazisi.TabIndex = 26;
             secimcayturuyazisi.Text = "Çay türü:";
-            secimcayturuyazisi.Click += secimcayturuyazisi_Click;
             // 
             // secimcayrengiyazisi
             // 
@@ -956,7 +949,6 @@
             secimcayturubeyaz.TabIndex = 24;
             secimcayturubeyaz.Text = "Beyaz çay";
             secimcayturubeyaz.UseVisualStyleBackColor = true;
-            secimcayturubeyaz.CheckedChanged += checkBox1_CheckedChanged_1;
             // 
             // secimcayturuyesil
             // 
@@ -969,7 +961,6 @@
             secimcayturuyesil.TabIndex = 23;
             secimcayturuyesil.Text = "Yeşil çay";
             secimcayturuyesil.UseVisualStyleBackColor = true;
-            secimcayturuyesil.CheckedChanged += secimcayturuyesil_CheckedChanged;
             // 
             // secimcayturusiyah
             // 
@@ -982,7 +973,6 @@
             secimcayturusiyah.TabIndex = 22;
             secimcayturusiyah.Text = "Siyah çay";
             secimcayturusiyah.UseVisualStyleBackColor = true;
-            secimcayturusiyah.CheckedChanged += checkBox1_CheckedChanged;
             // 
             // caymlyazisi
             // 
@@ -1095,6 +1085,7 @@
             secimkutususoru.Text = "?";
             secimkutususoru.TextAlign = ContentAlignment.MiddleRight;
             secimkutususoru.UseVisualStyleBackColor = false;
+            secimkutususoru.Click += secimkutususoru_Click;
             // 
             // gecmiskutusu
             // 
@@ -1107,28 +1098,32 @@
             gecmiskutusu.Size = new Size(500, 600);
             gecmiskutusu.TabIndex = 2;
             gecmiskutusu.TabStop = false;
-            gecmiskutusu.Text = "gecmiskutusu";
-            gecmiskutusu.Enter += groupBox3_Enter;
             // 
             // gecmistablosu
             // 
             gecmistablosu.AllowUserToAddRows = false;
+            gecmistablosu.AllowUserToResizeRows = false;
+            gecmistablosu.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            gecmistablosu.BackgroundColor = Color.White;
+            gecmistablosu.BorderStyle = BorderStyle.None;
             gecmistablosu.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             gecmistablosu.Columns.AddRange(new DataGridViewColumn[] { tik });
+            gecmistablosu.GridColor = SystemColors.Control;
             gecmistablosu.Location = new Point(20, 61);
             gecmistablosu.Name = "gecmistablosu";
             gecmistablosu.ReadOnly = true;
             gecmistablosu.RowHeadersWidth = 62;
-            gecmistablosu.Size = new Size(452, 271);
+            gecmistablosu.Size = new Size(450, 450);
             gecmistablosu.TabIndex = 40;
             // 
             // tik
             // 
+            tik.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             tik.HeaderText = "";
             tik.MinimumWidth = 8;
             tik.Name = "tik";
             tik.ReadOnly = true;
-            tik.Width = 150;
+            tik.Width = 35;
             // 
             // gecmiskutususecililerisil
             // 
@@ -1170,6 +1165,7 @@
             // 
             // gostergekutusu
             // 
+            gostergekutusu.Controls.Add(gostergeuyariyazisi);
             gostergekutusu.Controls.Add(gostergeonerimg);
             gostergekutusu.Controls.Add(gostergeazamiyazisi);
             gostergekutusu.Controls.Add(gostergemaxmg);
@@ -1181,30 +1177,40 @@
             gostergekutusu.Size = new Size(400, 600);
             gostergekutusu.TabIndex = 3;
             gostergekutusu.TabStop = false;
-            gostergekutusu.Text = "gostergekutusu";
-            gostergekutusu.Enter += groupBox4_Enter;
+            // 
+            // gostergeuyariyazisi
+            // 
+            gostergeuyariyazisi.AccessibleRole = AccessibleRole.TitleBar;
+            gostergeuyariyazisi.Font = new Font("Georgia", 23F);
+            gostergeuyariyazisi.ForeColor = Color.FromArgb(150, 100, 50);
+            gostergeuyariyazisi.Location = new Point(2, 340);
+            gostergeuyariyazisi.Name = "gostergeuyariyazisi";
+            gostergeuyariyazisi.Size = new Size(396, 214);
+            gostergeuyariyazisi.TabIndex = 12;
+            gostergeuyariyazisi.Text = "Uykuya dalmakta zorlanabilirsiniz!!! Kafein alımınıza ara veriniz.";
+            gostergeuyariyazisi.TextAlign = ContentAlignment.MiddleCenter;
+            gostergeuyariyazisi.Visible = false;
             // 
             // gostergeonerimg
             // 
             gostergeonerimg.AccessibleRole = AccessibleRole.TitleBar;
-            gostergeonerimg.Font = new Font("Georgia", 15F);
+            gostergeonerimg.Font = new Font("Georgia", 13F, FontStyle.Bold | FontStyle.Italic | FontStyle.Underline);
             gostergeonerimg.ForeColor = Color.FromArgb(64, 64, 64);
-            gostergeonerimg.Location = new Point(284, 288);
+            gostergeonerimg.Location = new Point(285, 285);
             gostergeonerimg.Name = "gostergeonerimg";
-            gostergeonerimg.Size = new Size(110, 37);
+            gostergeonerimg.Size = new Size(114, 37);
             gostergeonerimg.TabIndex = 11;
-            gostergeonerimg.Text = "82 mg";
-            gostergeonerimg.TextAlign = ContentAlignment.MiddleRight;
-            gostergeonerimg.Click += label3_Click;
+            gostergeonerimg.Text = "182 mg";
+            gostergeonerimg.TextAlign = ContentAlignment.BottomRight;
             // 
             // gostergeazamiyazisi
             // 
             gostergeazamiyazisi.AccessibleRole = AccessibleRole.TitleBar;
             gostergeazamiyazisi.Font = new Font("Georgia", 14F);
             gostergeazamiyazisi.ForeColor = SystemColors.WindowFrame;
-            gostergeazamiyazisi.Location = new Point(0, 225);
+            gostergeazamiyazisi.Location = new Point(2, 225);
             gostergeazamiyazisi.Name = "gostergeazamiyazisi";
-            gostergeazamiyazisi.Size = new Size(400, 100);
+            gostergeazamiyazisi.Size = new Size(396, 100);
             gostergeazamiyazisi.TabIndex = 7;
             gostergeazamiyazisi.Text = "Uyku saatinize kadar şu andan itibaren almanız tavsiye edilen azami miktar:";
             gostergeazamiyazisi.TextAlign = ContentAlignment.MiddleLeft;
@@ -1220,7 +1226,6 @@
             gostergemaxmg.TabIndex = 5;
             gostergemaxmg.Text = "400 mg";
             gostergemaxmg.TextAlign = ContentAlignment.MiddleRight;
-            gostergemaxmg.Click += label2_Click;
             // 
             // gostergesaripanel
             // 
@@ -1244,23 +1249,25 @@
             gostergemevcutmg.AccessibleRole = AccessibleRole.TitleBar;
             gostergemevcutmg.Font = new Font("Georgia", 36F, FontStyle.Regular, GraphicsUnit.Point, 0);
             gostergemevcutmg.ForeColor = Color.FromArgb(150, 100, 50);
-            gostergemevcutmg.Location = new Point(0, 27);
+            gostergemevcutmg.Location = new Point(10, 27);
             gostergemevcutmg.Name = "gostergemevcutmg";
-            gostergemevcutmg.Size = new Size(400, 82);
+            gostergemevcutmg.Size = new Size(380, 82);
             gostergemevcutmg.TabIndex = 1;
             gostergemevcutmg.Text = "299 mg";
             gostergemevcutmg.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
+            AutoScroll = true;
             BackColor = Color.White;
             ClientSize = new Size(1438, 944);
             Controls.Add(gostergekutusu);
             Controls.Add(gecmiskutusu);
             Controls.Add(secimkutusu);
             Controls.Add(profilkutusu);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
@@ -1362,13 +1369,9 @@
         private CheckBox secimturkkahvesikupa;
         private CheckBox secimturkkahvesifincan;
         private Label secimmokapotcupyazisi;
-        private Label label3;
         private NumericUpDown secimmokapotgirdi;
-        private Label label6;
         private Label secimmiktaryazisi;
         private Label secimcikolatabaslik;
-        private Label label8;
-        private NumericUpDown numericUpDown3;
         private NumericUpDown secimcikolatagramgirdi;
         private NumericUpDown secimbitteryüzdesigirdi;
         private Label secimbitteryuzdeisareti;
@@ -1377,12 +1380,14 @@
         private Button gecmiskutususecililerisil;
         private Button gecmiskutusuguncelle;
         private DataGridView gecmistablosu;
-        private DataGridViewCheckBoxColumn tik;
         private Label gostergemevcutmg;
         private Panel gostergesaripanel;
         private Label gostergemaxmg;
         private Panel gostergekahverengipanel;
         private Label gostergeazamiyazisi;
         private Label gostergeonerimg;
+        private Label profilboyyazisi;
+        private DataGridViewCheckBoxColumn tik;
+        private Label gostergeuyariyazisi;
     }
 }

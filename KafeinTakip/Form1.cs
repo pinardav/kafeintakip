@@ -99,136 +99,6 @@ namespace KafeinTakip
                 );
             }
         }
-        private void groupBox1_Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void groupBox4_Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void numericUpDown1_ValueChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click_2(object sender, EventArgs e)
-        {
-
-        }
-
-        private void uykusaatigirdi_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
-        {
-
-        }
-
-        private void groupBox3_Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void checkBox1_CheckedChanged_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void secimcayturuyazisi_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void secimcayturuyesil_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void checkBox2_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void checkBox1_CheckedChanged_2(object sender, EventArgs e)
-        {
-
-        }
-
-        private void maskedTextBox1_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
-        {
-
-        }
-
-        private void secimkutusu_Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void secimdemlemeturuyazisi_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void checkBox1_CheckedChanged_3(object sender, EventArgs e)
-        {
-
-        }
-
-        private void secimdemturucoldbrew_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void kahvedemturumlyazisi_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void secimkahvebaslik_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void secimespressoristrotto_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void checkBox1_CheckedChanged_4(object sender, EventArgs e)
-        {
-
-        }
-
-        private void secimmiktaryazisi_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void secimbitteryuzdesiyazisi_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void secimtuketimkaydet_Click(object sender, EventArgs e)
         {
             try
@@ -420,17 +290,6 @@ namespace KafeinTakip
                 else if (kontrol is NumericUpDown nud) nud.Value = 0;
             }
         }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void profilkutusukaydet_Click(object sender, EventArgs e)
         {
             try
@@ -637,18 +496,12 @@ namespace KafeinTakip
             if (maxKafein > 0)
                 dolulukYuzdesi = (mevcutKafein / maxKafein) * 100.0;
 
-            if (dolulukYuzdesi < 70.0)
-                gostergekahverengipanel.BackColor = Color.SeaGreen;
-            else if (dolulukYuzdesi < 100.0)
-                gostergekahverengipanel.BackColor = Color.Goldenrod;
-            else
-                gostergekahverengipanel.BackColor = Color.Firebrick;
-
             double barYuzdesi = dolulukYuzdesi;
             if (barYuzdesi > 100.0)
                 barYuzdesi = 100.0;
 
             gostergekahverengipanel.Width = (int)(376 * (barYuzdesi / 100.0));
+            gostergeuyariyazisi.Visible = (uykuOnerisi <= 0);
         }
 
         private void gecmiskutusuguncelle_Click_1(object sender, EventArgs e)
@@ -656,5 +509,37 @@ namespace KafeinTakip
             GecmisiYenile();
             GostergeyiGuncelle();
         }
-    }
+
+
+        private void profilkutususoru_Click(object sender, EventArgs e)
+        {
+            string mesaj =
+        "Kafein takip uygulaması, gün içinde aldığınız ürünleri takip ederek kafein alımınızı takip etmenize yardım etmek için tasarlanmıştır.\n" +
+        "(Bu uygulama, tıbbi tavsiye vermemekte olup, hesaplamaları ortalamaya göre yapmaktadır. Kesin hesaplamalar için doktorunuza danışınız.)\n\n" +
+        "İnternette günlük kafein sınırımızın 400 mg olduğunu görmüşsünüzdür. Ancak bu yanlıştır. Kafein sınırı kişiden kişiye farklılık gösterir.\n" +
+        "Sizden girmenizi istediğimiz veriler, bu sınırla direkt olarak bağlantılıdır. Kafein yağda çözünür. Boy kilo endeksi ve cinsiyet ile vücudunuzdaki yağ oranınızı hesaplarız.\n" +
+        "Yaşınız, sigara kullanımınız ve hamilelik veya hormon tedavisi durumunuz ise kafeinin yarılanma ömrünü etkiler.\n" +
+        "Kafeine hassasiyet durumunuz ise uyku vaktinize kadar kandaki azami kafein eşiğinizin varsayılandan daha düşük olarak kaydedilmesini sağlar.\n" +
+        "Verilerinizi girip Kaydet'e bastıktan sonra ortadaki panelden kafein durumunuzu takip edebilirsiniz. Sağdaki panelden ürün girişi yapabilirsiniz.\n\n" +
+        "Uygulamamızı kullandığınız için teşekkür eder, sağlıklı günler dileriz.";
+
+            MessageBox.Show(mesaj, "Kafein Takip uygulamasına HOŞGELDİNİZ!!!", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void secimkutususoru_Click(object sender, EventArgs e)
+        {
+            string mesaj =
+        "Hesaplamayı daha isabetli yapabilmek için ürünü nasıl kullandığınızı da hesaplarımıza dahil ettik. \n\n" +
+        "Çay: İçtiğiniz çayın demini hesaplarımıza kattık.\n" +
+        "Kahve: Kahve tüketiminizi girerken lütfen kahvenin üstüne eklediğiniz su veya sütü ayrı tutun.\n" +
+        "Mesela latte için sadece kaç shot espresso konulduğunu girebilirsiniz.\n" +
+        "Kahvenizin çekirdek türünü bilmiyorsanız, harman seçeneğini işaretleyebilirsiniz. Piyasada hazır satılan birçok kahve harmandır.\n" +
+        "Çikolata tüketiminizin gramını bilmiyorsanız yediğiniz tabakadan yediğiniz kareleri oranlayarak hesap yapabilirsiniz.\n\n" +
+        "Her seferinde tek bir girdi yapabilirsiniz. Yaptığınız girdiler 24 saat sonra kaybolur. \n" +
+        "(Zaten kafein alımdan 24 saat sonra vücuttan atılmış olur.)\n" +
+        "Girdilerinizi GEÇMİŞ isimli tablodan silebilirsiniz.";
+
+            MessageBox.Show(mesaj, "Seçiminizi yaparken bilmeniz gerekenler", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }    
 }
